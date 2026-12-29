@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Text Extract</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+body{width:360px;padding:14px;display:grid;gap:12px}
+header,.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.head strong{text-align:right}
+#hint{margin:8px 0 12px}
+#hint.warn{color:var(--warn)}
+#picks button{flex:1 1 auto}#picks #reset{flex:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.stats b{display:block;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+progress{width:100%;height:5px;margin:12px 0 6px;appearance:none;border:0;border-radius:3px;overflow:hidden;background:var(--line);display:block}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--accent);transition:width .3s}
+#message{margin:0 0 12px;overflow-wrap:anywhere}
+#save button:first-child{flex:1}
+#go{display:grid;gap:8px}
+#go button{padding:11px;width:100%}
+summary{cursor:pointer;font-weight:600;color:var(--dim)}
+.fields{display:grid;gap:11px;margin-top:11px}
+.fields label:not(.check){display:grid;gap:4px;color:var(--dim)}
+output{color:var(--text);font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header><h1>Text Extract</h1><button class="link" id="library">Library</button></header>
+
+<section class="card">
+  <div class="head"><span class="dim">Page</span><strong id="state">Checking…</strong></div>
+  <p id="hint" class="dim"></p>
+  <div class="row" id="picks">
+    <button id="pickArea">Pick text area</button>
+    <button id="pickNext">Pick next button</button>
+    <button id="reset">Reset</button>
+  </div>
+</section>
+
+<section class="card" id="progress" hidden>
+  <div class="stats">
+    <div><b id="captured">0</b><span class="dim">captured</span></div>
+    <div><b id="read">0</b><span class="dim">read</span></div>
+    <div><b id="queue">0</b><span class="dim">in queue</span></div>
+  </div>
+  <progress id="bar" max="1" value="0" aria-label="Pages read"></progress>
+  <p id="message" class="dim" role="status"></p>
+  <div class="row" id="save">
+    <button class="accent" id="txt">Download .txt</button>
+    <button id="md">.md</button>
+    <button id="copy">Copy</button>
+  </div>
+</section>
+
+<div id="go">
+  <button class="main" id="start">Start capture</button>
+  <button id="continue" hidden>Continue last capture</button>
+  <button id="web">Save this web page</button>
+</div>
+
+<details id="settings">
+  <summary>Settings</summary>
+  <div class="fields">
+    <label>Read text by
+      <select data-key="method">
+        <option value="auto">Auto: page text, or OCR if there is none</option>
+        <option value="dom">Page text only</option>
+        <option value="ocr">OCR only (if text comes out scrambled)</option>
+      </select></label>
+    <label>Turn pages with
+      <select data-key="turn">
+        <option value="auto">Auto</option>
+        <option value="button">Next button</option>
+        <option value="right">Right arrow key</option>
+        <option value="left">Left arrow key (right-to-left books)</option>
+        <option value="pagedown">Page Down key</option>
+        <option value="scroll">Scrolling</option>
+      </select></label>
+    <label>OCR model
+      <select data-key="model">
+        <option value="fast">Fast: good for clean screen text</option>
+        <option value="accurate">Accurate: slower, better on hard pages</option>
+      </select></label>
+    <label>Parallel workers
+      <select data-key="workers" data-type="number"><option>1</option><option>2</option><option>3</option><option>4</option><option>6</option><option>8</option></select></label>
+    <label>Page layout
+      <select data-key="layout">
+        <option value="auto">Auto</option>
+        <option value="single">Single column</option>
+        <option value="spread">Two-page spread</option>
+      </select></label>
+    <label><span>Page-turn delay <output id="delayOut"></output></span>
+      <input type="range" min="0.2" max="4" step="0.1" data-key="delay" data-type="number"></label>
+    <label>Page limit
+      <input type="number" min="1" max="20000" step="1" data-key="limit" data-type="number"></label>
+    <label>“Save this web page” keeps
+      <select data-key="webText">
+        <option value="article">The main article</option>
+        <option value="all">All text on the page</option>
+      </select></label>
+    <label class="check"><input type="checkbox" data-key="settle"> Wait until each page has finished loading</label>
+    <label class="check"><input type="checkbox" data-key="thumbs"> Keep page thumbnails</label>
+  </div>
+</details>
+<script type="module" src="popup.js"></script>
+</body></html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Library · Text Extract</title>
+<meta name="viewport" content="width=device-width"><link rel="icon" href="icons/32.png"><link rel="stylesheet" href="ui.css">
+<style>
+body{display:grid;grid-template-columns:290px minmax(0,1fr);height:100vh}
+aside{border-right:1px solid var(--line);padding:18px 12px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+aside h1{padding:0 8px}
+#jobs{display:grid;gap:4px}
+.job{display:block;width:100%;text-align:left;border-color:transparent;font-weight:400;padding:8px 10px}
+.job b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;overflow-wrap:anywhere}
+.job small{color:var(--dim)}
+.job[aria-current=true]{background:var(--card);border-color:var(--line)}
+main{overflow:auto;padding:22px clamp(16px,4vw,48px) 60px}
+#title{font-size:20px;font-weight:700;border-color:transparent;padding:6px 8px;margin-left:-9px;background:none}
+#title:hover,#title:focus{border-color:var(--line)}
+#meta{margin:2px 0 14px;overflow-wrap:anywhere}
+#meta a{color:#8fb0ff}
+.bar{display:grid;gap:12px;margin-bottom:18px}
+.options{gap:8px 20px}
+.spacer{flex:1}
+.page{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.page.plain{grid-template-columns:minmax(0,1fr)}
+.page img{width:150px;border-radius:4px;border:1px solid var(--line);display:block;background:#fff}
+.page .top{display:flex;gap:12px;align-items:baseline;margin-bottom:6px}
+.page textarea,#preview{width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;line-height:1.55;resize:vertical}
+.page textarea{field-sizing:content;min-height:80px;max-height:460px}
+#preview{white-space:pre-wrap;overflow-wrap:anywhere;max-width:78ch;padding:20px 24px;font-size:15px;line-height:1.65}
+.low{color:var(--warn)}.err{color:var(--bad)}
+#empty{padding:12vh 0;max-width:46ch}
+@media(max-width:760px){body{grid-template-columns:1fr;height:auto}aside{border-right:0;border-bottom:1px solid var(--line);max-height:38vh}.page{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body>
+<aside><h1>Library</h1><input type="search" id="find" placeholder="Search titles" aria-label="Search titles"><nav id="jobs"></nav></aside>
+<main>
+  <div id="empty" hidden><h2>Nothing saved yet</h2><p class="dim">Open a book or a web page, click the Text Extract icon, and choose Start capture or Save this web page. It will show up here.</p></div>
+  <div id="view" hidden>
+    <input type="text" id="title" aria-label="Title">
+    <p id="meta" class="dim"></p>
+    <div class="bar">
+      <div class="row">
+        <button class="main" id="txt">Download .txt</button><button id="md">Download .md</button><button id="copy">Copy</button>
+        <button id="retry" hidden>Retry failed pages</button>
+        <span class="spacer"></span>
+        <button id="mode">Edit pages</button><button class="danger" id="delete">Delete</button>
+      </div>
+      <div class="row options dim">
+        <label class="check"><input type="checkbox" data-opt="reflow"> Join lines into paragraphs</label>
+        <label class="check"><input type="checkbox" data-opt="clean"> Remove repeated headers and page numbers</label>
+        <label class="check"><input type="checkbox" data-opt="markers"> Mark page breaks</label>
+      </div>
+    </div>
+    <div id="preview"></div>
+    <div id="pages" hidden></div>
+  </div>
+</main>
+<script type="module" src="library.js"></script>
+</body></html>
